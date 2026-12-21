@@ -1,15 +1,17 @@
-# Model fingerprint MCP
+# Model Fingerprint MCP
 
-这是一个本地 stdio MCP 服务。调用服务的模型回答三道数字挑战，服务根据答案进行模型指纹评分。
+English | [简体中文](README.zh-CN.md)
 
-## 环境
+A local stdio MCP server that runs three number challenges through the calling model and scores its answers against a reference bank of language models.
 
-- Node.js 22 或更新版本。
-- 首次评分需要联网下载约 7.5 MB 的参考数据。SDK 会在本地缓存数据，后续评分在本机完成。
+## Requirements
 
-## 安装与运行
+- Node.js 22 or later.
+- The first scoring request downloads about 7.5 MB of reference data. The SDK caches the data locally, so later scoring runs on your machine.
 
-将以下配置加入 MCP 客户端的 JSON 配置：
+## Install
+
+Add this server to your MCP client's JSON configuration:
 
 ```json
 {
@@ -22,15 +24,19 @@
 }
 ```
 
-## 工具流程
+Restart or reload the MCP client after updating its configuration.
 
-1. 调用 `start_fingerprint_check`，获取 session ID 和三道挑战。
-2. 回答三道挑战，并记录每题对应的 challenge ID。
-3. 调用 `submit_fingerprint_answers`，提交 session ID 和三条答案文本。
-4. 在最终答复中展示工具返回的 Markdown 表格。
+## Run a fingerprint check
 
-## SDK 与许可证
+1. Call `start_fingerprint_check`. It returns a session ID, an expiration time, and exactly three challenges.
+2. Have the model being checked answer each challenge independently. Keep each answer's `challenge_id` and raw answer text.
+3. Call `submit_fingerprint_answers` with the session ID and all three `{ "challenge_id", "text" }` answer objects. Each challenge ID must appear exactly once. Submit the answers within 30 minutes.
+4. Present the Markdown result returned by the tool.
 
-本项目采用 MIT License，版权归 ttianeo 所有，详见 [LICENSE](./LICENSE)。
+The result is a closed-set ranking against the models in the reference bank. The tool returns up to 10 candidates. Its confidence values are distributed only among reference-bank candidates; they do not confirm a model's identity.
 
-本项目将官方 `lmfpd-sdk` 0.2.0 封装为 MCP 服务。SDK 提供挑战生成、参考数据加载和评分功能；本项目通过 SDK 调用这些功能，不复制评分算法。SDK 源码位于[上游仓库](https://github.com/Ikaleio/dubias)，采用 MIT License。上游 SDK 的版权声明和许可证文本见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。重新分发本项目时，也应保留上游 SDK 的版权声明和许可证文本。
+## SDK and license
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+The project wraps the upstream [`lmfpd-sdk`](https://github.com/Ikaleio/dubias), which provides challenge generation, reference-data loading, and scoring. The SDK's source is not copied into this repository. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for its copyright and license notice. Preserve that notice when redistributing this project.
