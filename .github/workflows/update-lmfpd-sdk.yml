@@ -1,0 +1,71 @@
+name: Update lmfpd-sdk
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-lmfpd-sdk
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check npmjs for the latest version
+        id: version
+        shell: bash
+        run: |
+          current_version="$(node -p "require('./package.json').dependencies['lmfpd-sdk']")"
+          latest_version="$(npm view lmfpd-sdk@latest version --registry=https://registry.npmjs.org)"
+
+          echo "latest_version=${latest_version}" >> "$GITHUB_OUTPUT"
+          if [[ "$current_version" == "$latest_version" ]]; then
+            echo "update_available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "update_available=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update package.json and package-lock.json
+        if: steps.version.outputs.update_available == 'true'
+        env:
+          LATEST_VERSION: ${{ steps.version.outputs.latest_version }}
+        shell: bash
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          packageJson.dependencies['lmfpd-sdk'] = process.env.LATEST_VERSION;
+          fs.writeFileSync('package.json', `${JSON.stringify(packageJson, null, 2)}\n`);
+          NODE
+
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+
+      - name: Create or update pull request
+        if: steps.version.outputs.update_available == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          add-paths: |
+            package.json
+            package-lock.json
+          branch: automation/update-lmfpd-sdk
+          delete-branch: true
+          commit-message: 'chore: update lmfpd-sdk dependency'
+          title: 'chore: update lmfpd-sdk to ${{ steps.version.outputs.latest_version }}'
+          body: |
+            Updates `lmfpd-sdk` to the latest version published on the npm registry.
+
+            This pull request was created automatically by the scheduled workflow.
