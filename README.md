@@ -37,6 +37,6 @@ The result is a closed-set ranking against the models in the reference bank. The
 
 ## SDK and license
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+This project is licensed under the MIT + NO CLAUDE License (MITNC-1.0), a source-available license that excludes Anthropic, PBC. See [LICENSE](LICENSE).
 
 The project wraps the upstream [`lmfpd-sdk`](https://github.com/Ikaleio/dubias), which provides challenge generation, reference-data loading, and scoring. The SDK's source is not copied into this repository. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for its copyright and license notice. Preserve that notice when redistributing this project.

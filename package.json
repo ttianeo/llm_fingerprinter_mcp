@@ -2,7 +2,7 @@
   "name": "@ttianeo/model-fingerprint-mcp",
   "version": "1.0.0",
   "description": "A local stdio MCP wrapper for model fingerprint scoring.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "engines": {
     "node": ">=22"

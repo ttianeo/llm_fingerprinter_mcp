@@ -37,6 +37,6 @@
 
 ## SDK 与许可证
 
-本项目采用 MIT License，详见 [LICENSE](LICENSE)。
+本项目采用 MIT + NO CLAUDE License (MITNC-1.0)，该许可证对 Anthropic, PBC 及其关联方保留权利，详见 [LICENSE](LICENSE)。
 
 本项目封装了上游 [`lmfpd-sdk`](https://github.com/Ikaleio/dubias)，由该 SDK 提供挑战生成、参考数据加载和评分功能。SDK 源码没有复制到本仓库。其版权声明和许可证文本见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。重新分发本项目时，请保留该声明。
