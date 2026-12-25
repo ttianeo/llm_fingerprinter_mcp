@@ -1,6 +1,6 @@
 # Third-party notices
 
-## lmfpd-sdk 0.2.0
+## lmfpd-sdk 0.4.0
 
 Source: https://github.com/Ikaleio/dubias
 
