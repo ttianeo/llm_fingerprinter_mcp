@@ -99,30 +99,30 @@ function buildMarkdown({ analysis, candidates, candidateTotal, top1, probability
   const lines = []
 
   if (top1) {
-    lines.push(`**Top-1：${escapeTableCell(top1.display_name)}**（\`${escapeTableCell(top1.model)}\`），库内置信度 ${formatProbability(probability)}。`)
+    lines.push(`**Top-1: ${escapeTableCell(top1.display_name)}** (\`${escapeTableCell(top1.model)}\`), in-bank confidence ${formatProbability(probability)}.`)
   } else if (analysis.decision === 'not_model') {
-    lines.push('**结论：回答序列未通过语言模型形态检查，未给出排名。**')
+    lines.push('**Result: The answer sequences did not pass the language-model shape check; no ranking was produced.**')
   } else {
-    lines.push('**结论：3 条回答未全部通过有效性检查，未给出排名。**')
+    lines.push('**Result: Not all 3 answers passed validation; no ranking was produced.**')
   }
 
-  lines.push('置信度只在参考库候选间分配，不代表模型身份已确认。')
+  lines.push('Confidence is distributed only among reference-bank candidates and does not confirm model identity.')
   lines.push('')
 
   if (candidates.length) {
-    lines.push('| 排名 | 模型 | 家族 | 排名分 | 库内置信度 |')
+    lines.push('| Rank | Model | Family | Score | In-bank confidence |')
     lines.push('| ---: | --- | --- | ---: | ---: |')
     for (const candidate of candidates) {
       lines.push(`| ${candidate.rank} | ${escapeTableCell(candidate.display_name)} (\`${escapeTableCell(candidate.model)}\`) | ${escapeTableCell(candidate.family)} | ${formatNumber(candidate.score)} | ${formatProbability(candidate.probability)} |`)
     }
   } else {
-    lines.push('| 状态 | 说明 |')
+    lines.push('| Status | Note |')
     lines.push('| --- | --- |')
-    lines.push(`| 未排名 | ${analysis.decision === 'not_model' ? '未通过序列形态检查' : '需要 3 条有效回答'} |`)
+    lines.push(`| Unranked | ${analysis.decision === 'not_model' ? 'Failed sequence shape check' : 'Requires 3 valid answers'} |`)
   }
 
   lines.push('')
-  lines.push(`参考库候选数：${candidateTotal}。有效回答：${analysis.used_outputs}/3。`)
+  lines.push(`Reference-bank candidates: ${candidateTotal}. Valid answers: ${analysis.used_outputs}/3.`)
   return lines.join('\n')
 }
 

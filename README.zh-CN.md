@@ -129,16 +129,16 @@ Node.js 仅在设置 `NODE_USE_ENV_PROXY=1` 时才会读取 `HTTPS_PROXY`。如�
 > 以下模型名称与数值均为**格式示意**，并非真实检测记录。
 
 ```markdown
-**Top-1：Example Model A**（`example-model-a`），库内置信度 84.2%。
-置信度只在参考库候选间分配，不代表模型身份已确认。
+**Top-1: Example Model A** (`example-model-a`), in-bank confidence 84.2%.
+Confidence is distributed only among reference-bank candidates and does not confirm model identity.
 
-| 排名 | 模型 | 家族 | 排名分 | 库内置信度 |
+| Rank | Model | Family | Score | In-bank confidence |
 | ---: | --- | --- | ---: | ---: |
 | 1 | Example Model A (`example-model-a`) | Family A | 0.9124 | 84.2% |
 | 2 | Example Model B (`example-model-b`) | Family A | 0.8407 | 11.6% |
 | 3 | Example Model C (`example-model-c`) | Family B | 0.7831 | 4.2% |
 
-参考库候选数：40。有效回答：3/3。
+Reference-bank candidates: 40. Valid answers: 3/3.
 ```
 
 ## 工作原理
