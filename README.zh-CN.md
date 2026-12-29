@@ -8,7 +8,7 @@
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white" alt="Node.js >= 22" /></a>
   <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-stdio-4f46e5" alt="MCP stdio" /></a>
   <a href="https://github.com/Ikaleio/dubias"><img src="https://img.shields.io/badge/powered%20by-lmfpd--sdk-0ea5e9" alt="Powered by lmfpd-sdk" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-orange" alt="License: MITNC-1.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.1-orange" alt="License: MITNC-1.1" /></a>
 </p>
 
 [English](README.md) · 简体中文
@@ -285,4 +285,4 @@ sequenceDiagram
 
 ### 许可证
 
-本项目采用 **MIT + NO CLAUDE License（`MITNC-1.0`）**，该源代码可用许可证对 Anthropic, PBC 及其关联方保留权利。完整条款请见 [LICENSE](LICENSE)。
+本项目采用 **MIT + No Capture License（`MITNC-1.1`）**，该源代码可用协议（非 OSI 开源协议）对许可证定义的 Excluded Party 保留相关权利。完整条款请见 [LICENSE](LICENSE)。
