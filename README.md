@@ -8,7 +8,7 @@
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white" alt="Node.js >= 22" /></a>
   <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-stdio-4f46e5" alt="MCP stdio" /></a>
   <a href="https://github.com/Ikaleio/dubias"><img src="https://img.shields.io/badge/powered%20by-lmfpd--sdk-0ea5e9" alt="Powered by lmfpd-sdk" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-orange" alt="License: MITNC-1.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.1-orange" alt="License: MITNC-1.1" /></a>
 </p>
 
 English · [简体中文](README.zh-CN.md)
@@ -285,4 +285,4 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream copyright and 
 
 ### License
 
-This project is licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)**, a source-available license that excludes Anthropic, PBC and its affiliates. See [LICENSE](LICENSE) for full terms.
+This project is licensed under the **MIT + No Capture License (`MITNC-1.1`)**, a source-available license (not OSI open source) that reserves rights against Excluded Parties as defined in the license. See [LICENSE](LICENSE) for full terms.
